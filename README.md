@@ -4,6 +4,9 @@
 
 Produced using Grok Bot through multiple iterations of testing and debugging.
 
+Test run the converter with the following link
+https://micre13b.com/projects/pdf2epub/index.html
+
 ![The converter after a successful PDF conversion, showing the queue, result stats, settings, and a chapter preview.](docs/screenshot.png)
 
 ## Features
