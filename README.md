@@ -43,26 +43,6 @@ Quality is checked with a reverse-engineering (REA) harness that drives the real
 - **Fonts** — every non-space character used in the book is covered by an embedded face.
 - **epubcheck** — EPUB 3 validity (fatal / error / warning).
 
-Results on the built-in sample set (five PDFs and two Markdown files), converted through the packaged app:
-
-| Sample | Ordered text similarity | Char recall / precision | Figure SSIM | epubcheck (fatal/err/warn) |
-| --- | ---: | ---: | ---: | ---: |
-| English multi-column PDF | 99.95% | 99.97% / 99.98% | — | 0/0/0 |
-| Chinese text PDF | 100% | 100% / 100% | — | 0/0/0 |
-| Vector charts PDF | 99.85% | 100% / 99.85% | 0.933–0.973 | 0/0/0 |
-| Photographs PDF | 99.89% | 100% / 99.89% | — | 0/0/0 |
-| Matplotlib-native PDF | 100% | (all body text is in the figure) | 0.96 | 0/0/0 |
-| English Markdown | 100% | 100% / 100% | — | 0/0/0 |
-| Chinese Markdown | 100% | 100% / 100% | — | 0/0/0 |
-
-On two full-length mathematics textbooks converted the same way (258 and 246 pages):
-
-| Book | Body-zone recall / precision | Ordered similarity | Images | Figures (SSIM mean / min) | Display equations (sampled SSIM) | Font coverage | epubcheck | EPUB size |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| *Geometric Algebra for Computer Graphics* | 98.9% / 99.5% | 0.955 | 123/123 native; 108 JPEG-identical | 17 SVG, 0.966 / 0.919 | 1,291 (0.948) | 100% | 0/0/0 | 5.4 MB |
-| *Commutative Algebra* | 98.0% / 99.5% | 0.956 | 1/1 | 12 SVG + 3 raster, 0.927 / 0.783 | 722 (0.896) | 100% | 0/0/0 | 2.8 MB |
-
-“Body-zone” excludes running headers and footers. Console and network logs for these runs were empty: no errors, no requests.
 
 ## Known limitations
 
