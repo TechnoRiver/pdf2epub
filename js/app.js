@@ -151,7 +151,7 @@
     const rows = Object.values(fam).filter(f => !f.custom).map(f => `<tr><td>${U.esc(f.label)}</td><td>SIL OFL 1.1</td><td>licenses/${f.license}</td></tr>`).join('');
     $('licBody').innerHTML = `<table><tr><th>Font</th><th>Licence</th><th>File</th></tr>${rows}</table>
     <table><tr><th>Library</th><th>Licence</th></tr><tr><td>pdf.js 3.11.174</td><td>Apache-2.0</td></tr><tr><td>markdown-it 13 + markdown-it-footnote</td><td>MIT</td></tr><tr><td>highlight.js 11</td><td>BSD-3-Clause</td></tr><tr><td>JSZip 3.10</td><td>MIT (or GPLv3)</td></tr><tr><td>harfbuzzjs (HarfBuzz hb-subset WASM)</td><td>MIT / Old MIT</td></tr></table>
-    <p class="hint">Chinese fonts are pre-trimmed to GB2312 + Big5 level-1 (≈9,500 hanzi) to keep the app small; add a full font with "Add your own font" for rare characters.</p>`;
+    <p class="hint">This converter is MIT licensed. Fonts and libraries above keep their own licences. Chinese fonts are pre-trimmed to GB2312 + Big5 level-1 (≈9,500 hanzi) to keep the app small; add a full font with "Add your own font" for rare characters.</p>`;
     $('licDlg').showModal();
   }
 

@@ -71,13 +71,14 @@ All of the following are shipped under `licenses/`.
 | [harfbuzzjs](https://github.com/harfbuzz/harfbuzzjs) `hb-subset` | MIT | Font subsetting in WebAssembly. |
 | Literata, Inter, JetBrains Mono, Noto Serif SC, Noto Sans SC, LXGW WenKai, STIX Two Math | SIL Open Font License 1.1 | See the matching `licenses/OFL-*.txt` files. |
 
-This converter itself is free to use in the browser; it does not require a server or an account.
+This converter is released under the [MIT License](LICENSE). Bundled fonts and libraries keep the licences listed above and in `licenses/`. It does not require a server or an account.
 
 ## Project structure
 
 ```
 pdf2epub/
   index.html          App page (classic scripts; works over file://)
+  LICENSE             MIT License for this converter
   README.md           This file
   README.txt          Short in-folder instructions
   css/app.css

@@ -29,6 +29,9 @@ printed page numbers of the PDF), embedded fonts subset to the characters used i
 
 Several files can be converted at once ("Download all" makes one zip of the EPUBs).
 
+This converter is released under the MIT License (see LICENSE). Bundled fonts and
+libraries keep their own licences.
+
 Fonts bundled (SIL Open Font License 1.1, see licenses/):
   Literata, Inter, JetBrains Mono, Noto Serif SC, Noto Sans SC, LXGW WenKai, STIX Two Math (symbol fallback).
   The Chinese fonts are trimmed to GB2312 + Big5 level-1 (about 8,800 hanzi, simplified and traditional) plus punctuation to keep the app
