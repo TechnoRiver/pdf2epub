@@ -1,6 +1,6 @@
 # PDF to EPub Converter
 
-DF to EPub Converter turns **PDF** and **Markdown** files into clean **EPUB** ebooks, and it runs entirely in your browser, fully offline. Open index.html and it works with no internet connection. EPUB is especially useful on low-cost e-ink readers. Their small, slow screens struggle with fixed-layout PDFs, but EPUB text reflows to fit any screen size.
+**PDF to EPub Converter** turns **PDF** and **Markdown** files into clean **EPUB** ebooks, and it runs entirely in your browser, fully offline. Open index.html and it works with no internet connection. EPUB is especially useful on low-cost e-ink readers. Their small, slow screens struggle with fixed-layout PDFs, but EPUB text reflows to fit any screen size.
 
 Produced using Grok Bot through multiple iterations of testing and debugging.
 
