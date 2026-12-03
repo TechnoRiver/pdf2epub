@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PDF to EPub Converter</title>
+<meta name="description" content="Convert PDF and Markdown to EPUB offline. Images, vector graphics, English and Chinese fonts. Produced using Grok Bot through multiple iterations of testing and debugging.">
+<meta name="keywords" content="PDF to EPUB, PDF to EPub Converter, Markdown to EPUB, EPUB 3, offline converter, vector graphics, SVG, English fonts, Chinese fonts, font subsetting">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#3b5bdb">
+<meta property="og:title" content="PDF to EPub Converter">
+<meta property="og:description" content="Convert PDF and Markdown to EPUB offline. Images, vector graphics, English and Chinese fonts. Produced using Grok Bot through multiple iterations of testing and debugging.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="docs/screenshot.png">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="PDF to EPub Converter">
+<meta name="twitter:description" content="Convert PDF and Markdown to EPUB offline. Images, vector graphics, English and Chinese fonts. Produced using Grok Bot through multiple iterations of testing and debugging.">
+<meta name="twitter:image" content="docs/screenshot.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "PDF to EPub Converter",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any (web browser)",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "description": "Convert PDF and Markdown to EPUB offline. Images, vector graphics, English and Chinese fonts. Produced using Grok Bot through multiple iterations of testing and debugging.",
+  "featureList": [
+    "PDF to EPUB 3",
+    "Markdown to EPUB 3",
+    "Offline, browser-based conversion (works via file://)",
+    "Vector figures to SVG, with raster fallback",
+    "Images at native resolution",
+    "English and Chinese fonts with per-book subsetting"
+  ],
+  "softwareRequirements": "A modern web browser. Works offline via the file:// protocol; no network connection is required.",
+  "image": "docs/screenshot.png"
+}
+</script>
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="logo" aria-hidden="true">⇄</span><div><h1>PDF to EPub Converter</h1><p>Convert PDF and Markdown to EPUB offline in your browser. Files never leave your computer.</p><p class="credit">Produced using Grok Bot through multiple iterations of testing and debugging.</p></div></div>
+  <div class="top-actions"><button id="btnLicenses" class="ghost">Fonts &amp; licences</button></div>
+</header>
+<main class="layout" id="app">
+  <section class="col-left">
+    <div id="drop" class="drop" tabindex="0">
+      <div class="drop-inner">
+        <div class="drop-icon">⬇</div>
+        <div class="drop-title">Drop PDF or Markdown files here</div>
+        <div class="drop-sub">Drop a whole folder to include Markdown images. Batch conversion supported.</div>
+        <div class="drop-btns">
+          <label class="btn">Choose files<input id="fileInput" type="file" multiple accept=".pdf,.md,.markdown,.mdown,.txt,.png,.jpg,.jpeg,.gif,.svg,.webp" hidden></label>
+          <label class="btn ghost">Choose folder<input id="dirInput" type="file" webkitdirectory multiple hidden></label>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head"><h2>Queue</h2><div class="queue-actions"><button id="btnClear" class="ghost small">Clear</button></div></div>
+      <ul id="queue" class="queue"><li class="empty">No files yet.</li></ul>
+      <div class="assets" id="assets"></div>
+      <div class="row gap">
+        <button id="btnConvert" class="primary" disabled>Convert to EPUB</button>
+        <button id="btnAll" class="ghost" disabled>Download all (.zip)</button>
+      </div>
+      <div class="progress"><div id="bar"></div></div>
+      <div id="status" class="status">Ready.</div>
+    </div>
+    <div class="card" id="statsCard" hidden>
+      <h2>Result</h2>
+      <div id="stats" class="stats"></div>
+      <ul id="warnings" class="warnings"></ul>
+    </div>
+  </section>
+  <section class="col-mid card settings">
+    <h2>Settings</h2>
+    <details open><summary>Book</summary>
+      <label>Title <input id="optTitle" placeholder="Auto (from file)"></label>
+      <label>Author <input id="optAuthor" placeholder="Auto (from file)"></label>
+      <label>Language <select id="optLang"><option value="auto">Auto-detect</option><option value="en">English</option><option value="zh">简体中文 (zh)</option><option value="zh-Hant">繁體中文 (zh-Hant)</option><option value="ja">日本語</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="es">Español</option></select></label>
+      <p class="hint">Title and author apply when one book is converted; batches use each file's own metadata.</p>
+    </details>
+    <details open><summary>Fonts</summary>
+      <label>Body (Latin) <select id="optBody"></select></label>
+      <label>Headings (Latin) <select id="optHeading"></select></label>
+      <label>Chinese body <select id="optCjk"></select></label>
+      <label>Chinese headings <select id="optCjkHeading"></select></label>
+      <label>Code <select id="optMono"></select></label>
+      <label class="check"><input type="checkbox" id="optEmbed" checked> Embed fonts in the EPUB</label>
+      <label class="check"><input type="checkbox" id="optSubset" checked> Subset fonts to the characters used (small files)</label>
+      <label class="btn ghost small file">Add your own font (.ttf/.otf)<input id="fontInput" type="file" accept=".ttf,.otf" hidden></label>
+      <p class="hint">"Auto" follows the PDF: serif text gets Literata / Noto Serif SC, sans text gets Inter / Noto Sans SC. The PDF's own embedded fonts are usually partial subsets with remapped glyphs, so they are not reused.</p>
+    </details>
+    <details open><summary>Figures &amp; images</summary>
+      <label>Vector figures <select id="optImageMode"><option value="auto">Auto: SVG, raster when needed</option><option value="svg">Always SVG</option><option value="raster">Always raster</option></select></label>
+      <label>Raster fallback resolution <select id="optScale"><option value="3">3× (≈216 dpi)</option><option value="4">4× (≈288 dpi)</option><option value="6">6× (≈432 dpi)</option></select></label>
+      <label>JPEG quality (re-encoded photos) <select id="optJpegQ"><option value="0.95">95</option><option value="0.92" selected>92</option><option value="0.85">85</option></select></label>
+      <label class="check"><input type="checkbox" id="optPassJpeg" checked> Copy original JPEG data byte-for-byte when possible</label>
+    </details>
+    <details open><summary>Structure</summary>
+      <label>Split chapters at <select id="optSplit"><option value="auto">Auto (top-level headings)</option><option value="1">Heading 1</option><option value="2">Heading 2</option><option value="3">Heading 3</option><option value="0">Don't split</option></select></label>
+      <label class="check"><input type="checkbox" id="optHeaders" checked> Remove running headers, footers and page numbers</label>
+      <label>Paragraph style <select id="optPara"><option value="indent">Book (first-line indent)</option><option value="spaced">Web (space between)</option></select></label>
+    </details>
+    <details open><summary>Cover</summary>
+      <label>Cover <select id="optCover"><option value="auto">First PDF page / generated for Markdown</option><option value="generated">Generated title cover</option><option value="custom">Custom image…</option><option value="none">No cover</option></select></label>
+      <label class="btn ghost small file" id="coverPick" hidden>Choose cover image<input id="coverInput" type="file" accept=".jpg,.jpeg,.png" hidden></label>
+      <div id="coverName" class="hint"></div>
+    </details>
+  </section>
+  <section class="col-right card preview">
+    <div class="card-head"><h2>Preview</h2><select id="previewBook" hidden></select></div>
+    <div class="preview-body">
+      <nav id="tocPane" class="toc"><p class="empty">The table of contents appears here after conversion.</p></nav>
+      <iframe id="frame" title="Chapter preview" sandbox="allow-same-origin"></iframe>
+    </div>
+  </section>
+</main>
+<dialog id="licDlg"><form method="dialog"><h2>Bundled fonts &amp; libraries</h2><div id="licBody"></div><button class="primary">Close</button></form></dialog>
+<footer class="foot">Offline: pdf.js · markdown-it · highlight.js · JSZip · HarfBuzz hb-subset (WASM). No network requests.</footer>
+
+<script src="js/lib/pdf.min.js"></script>
+<script src="js/lib/pdf.worker.min.js"></script>
+<script src="js/lib/pdf-cmaps.js"></script>
+<script src="js/lib/pdf-standard-fonts.js"></script>
+<script src="js/lib/jszip.min.js"></script>
+<script src="js/lib/markdown-it.min.js"></script>
+<script src="js/lib/markdown-it-footnote.min.js"></script>
+<script src="js/lib/highlight.min.js"></script>
+<script src="js/lib/hljs-theme.js"></script>
+<script src="js/lib/hb-subset.wasm.js"></script>
+<script src="js/core/util.js"></script>
+<script src="js/core/fonts.js"></script>
+<script src="js/lib/glyphlist.js"></script>
+<script src="js/core/pdf-extract.js"></script>
+<script src="js/core/pdf-vector.js"></script>
+<script src="js/core/pdf-layout.js"></script>
+<script src="js/core/pdf-convert.js"></script>
+<script src="js/core/md-convert.js"></script>
+<script src="js/core/epub-build.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
