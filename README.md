@@ -1,12 +1,12 @@
-# PDF to EPub Converter
+# pdf2epub — Offline PDF and Markdown to EPUB 3 converter
 
-**PDF to EPub Converter** turns **PDF** and **Markdown** files into clean **EPUB** ebooks, and it runs entirely in your browser, fully offline. Open index.html and it works with no internet connection. EPUB is especially useful on low-cost e-ink readers. Their small, slow screens struggle with fixed-layout PDFs, but EPUB text reflows to fit any screen size.
+Read a two-column paper on a small e-reader without zooming and panning across each page. **pdf2epub** turns text-based PDFs and Markdown into reflowable ebooks. Your browser processes the files locally, with no account or server required.
 
-Produced using Grok Bot through multiple iterations of testing and debugging.
+**[Try the converter](https://micre13b.com/projects/pdf2epub/index.html)** · [Download the offline ZIP](https://github.com/TechnoRiver/pdf2epub/archive/refs/heads/main.zip) · [Known limitations](#known-limitations)
 
-Test run the converter with the following link
+To work offline, extract the ZIP and open `index.html` in the extracted folder. Drop in a file, click **Convert to EPUB**, then download your book.
 
-https://micre13b.com/projects/pdf2epub/index.html
+**Will my file work?** Try selecting a sentence in the PDF. If every page is just a scanned image, run OCR first. For Markdown with local images, drop the whole folder so the converter can include them.
 
 ![The converter after a successful PDF conversion, showing the queue, result stats, settings, and a chapter preview.](docs/screenshot.png)
 
@@ -38,6 +38,8 @@ The Chinese fonts are trimmed to GB2312 plus Big5 level-1 (about 8,800 hanzi, si
 Settings apply when one book is converted; a batch uses each file’s own metadata.
 
 ## Quality and testing
+
+Produced using Grok Bot through multiple iterations of testing and debugging.
 
 Quality is checked with a reverse-engineering (REA) harness that drives the real app headless in Chromium over `file://`, then unpacks each EPUB and compares it with its source:
 
